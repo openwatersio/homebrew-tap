@@ -1,40 +1,17 @@
 class Slackwater < Formula
-  desc "Tide prediction command-line interface"
+  desc "Tide and current prediction command-line interface"
   homepage "https://github.com/openwatersio/slackwater"
-  version "1.0.0-beta.2"
+  # Installs the npm package on Homebrew's Node rather than the standalone binary,
+  # so Homebrew supplies the runtime and its libraries on every platform it supports
+  url "https://registry.npmjs.org/@slackwater/cli/-/cli-1.0.0-beta.12.tgz"
+  sha256 "574400ea4b97b71a8938e1baed4b20ad6073abd66b7581cee3228812bcd9a479"
   license "MIT"
 
-  # Releases ship only an Apple Silicon macOS binary and an x86_64 Linux binary. Every
-  # platform still declares a url so the formula loads everywhere; depends_on refuses the rest.
-  on_macos do
-    depends_on arch: :arm64
-
-    on_arm do
-      url "https://github.com/openwatersio/slackwater/releases/download/@slackwater/cli@1.0.0-beta.2/slackwater-darwin-arm64.tar.gz"
-      sha256 "79ab264cd9c7347fbfd8485d9ffde0c9473ab6522ca6e163d360a40bc25c0fd9"
-    end
-    on_intel do
-      url "https://github.com/openwatersio/slackwater/releases/download/@slackwater/cli@1.0.0-beta.2/slackwater-darwin-arm64.tar.gz"
-      sha256 "79ab264cd9c7347fbfd8485d9ffde0c9473ab6522ca6e163d360a40bc25c0fd9"
-    end
-  end
-
-  on_linux do
-    depends_on arch: :x86_64
-
-    on_intel do
-      url "https://github.com/openwatersio/slackwater/releases/download/@slackwater/cli@1.0.0-beta.2/slackwater-linux-x64.tar.gz"
-      sha256 "40ba35dc9fc7cdd8ee87b046ef01824283b3ed99e44c57222e5f175e105d14e5"
-    end
-    on_arm do
-      url "https://github.com/openwatersio/slackwater/releases/download/@slackwater/cli@1.0.0-beta.2/slackwater-linux-x64.tar.gz"
-      sha256 "40ba35dc9fc7cdd8ee87b046ef01824283b3ed99e44c57222e5f175e105d14e5"
-    end
-  end
+  depends_on "node"
 
   def install
-    bin.install "slackwater"
-    prefix.install "LICENSE", "NOTICE"
+    system "npm", "install", *std_npm_args
+    bin.install_symlink libexec.glob("bin/*")
   end
 
   test do
